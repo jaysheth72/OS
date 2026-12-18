@@ -1,0 +1,28 @@
+#include <stdio.h>
+int main() {
+    int n,f,i,j,page[100],frame[10],last[10],faults=0,hit,pos;
+    printf("Number of page references: "); scanf("%d",&n);
+    printf("Enter reference string: ");
+    for(i=0;i<n;i++) scanf("%d",&page[i]);
+    printf("Number of frames (max 10): "); scanf("%d",&f);
+    if(f<1 || f>10 || n>100) { printf("Invalid size.\n"); return 0; }
+    for(i=0;i<f;i++) { frame[i]=-1; last[i]=-1; }
+    printf("\nPage\tFrames\t\tStatus\n");
+
+    for(i=0;i<n;i++) {
+        hit=-1;
+        for(j=0;j<f;j++) if(frame[j]==page[i]) hit=j;
+        if(hit==-1) {
+            faults++; pos=0;
+            for(j=1;j<f;j++) if(last[j]<last[pos]) pos=j;
+            frame[pos]=page[i];
+        }
+        for(j=0;j<f;j++) if(frame[j]==page[i]) last[j]=i;
+        printf("%d\t",page[i]);
+        for(j=0;j<f;j++) if(frame[j]==-1) printf("- "); else printf("%d ",frame[j]);
+        printf("\t%s\n",hit==-1?"Fault":"Hit");
+    }
+
+    printf("Total page faults = %d\n",faults);
+    return 0;
+}
